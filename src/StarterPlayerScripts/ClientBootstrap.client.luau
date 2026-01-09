@@ -47,6 +47,26 @@ Knit.Start():andThen(function()
     local sprintMechanic = SprintMechanic.new(inputSystem, TCore.AppContext.Services.SprintService)
     sprintMechanic:Enable()
 
+    -- UI Setup
+    local PlayerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+    local MainMenu = require(script.Parent:WaitForChild("UI"):WaitForChild("MainMenu"))
+    local Roact = require(Packages:WaitForChild("Roact"))
+
+    local menuHandle
+    local function startGame()
+        if menuHandle then
+            Roact.unmount(menuHandle)
+            menuHandle = nil
+        end
+        -- Enable input system here if we wanted to pause it during menu
+        -- inputSystem:Enable() 
+        TCore.AppContext.Sink:Print("Game Started!")
+    end
+
+    menuHandle = Roact.mount(Roact.createElement(MainMenu, {
+        OnPlay = startGame
+    }), PlayerGui, "MainMenu")
+
     TCore.AppContext.Sink:Print("Game initialized")
 end):catch(function(err)
     TCore.AppContext.Sink:Error(`Knit failed to start: {err}`)
