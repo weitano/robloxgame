@@ -1,0 +1,11 @@
+[package]
+name = "pulse/robloxfootball"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+
+[dependencies]
+Roact = "roblox/roact@1.4.0"
+Rodux = "roblox/rodux@3.0.0"
+Knit = "sleitnick/knit@1.4.0"
+Maid = "imkylecat/maid@0.1.0"

@@ -2,7 +2,6 @@
   "name": "RobloxFootball",
   "tree": {
     "$className": "DataModel",
-
     "ReplicatedStorage": {
       "$path": "src/ReplicatedStorage",
       "Packages": {
@@ -12,11 +11,9 @@
         "$path": "Common"
       }
     },
-
     "ServerScriptService": {
       "$path": "src/ServerScriptService"
     },
-
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "$path": "src/StarterPlayerScripts"
